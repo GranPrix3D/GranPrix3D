@@ -82,6 +82,25 @@ footer .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);ga
 .links a{display:flex;align-items:center;gap:12px;color:#fff;text-decoration:none;font-weight:600;font-size:17px;min-height:44px}
 .links svg{width:26px;height:26px;flex:none}
 .small{font-size:14px;color:#9fb0d6;margin-top:22px}
+.feat .fhead{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.fnav{display:flex;gap:8px}
+.fnav button{width:48px;height:48px;border-radius:50%;border:2px solid var(--line);background:var(--card);color:var(--ink);font:800 22px/1 Montserrat,sans-serif;cursor:pointer}
+.fnav button:focus-visible,.fdots button:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.ftrack{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:20px;border-radius:20px;scrollbar-width:none;box-shadow:0 30px 60px -38px rgba(10,20,60,.6)}
+.ftrack::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;min-width:0;scroll-snap-align:start;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);background:var(--navy);color:#fff;min-height:360px}
+.slide .im{position:relative;min-height:300px;background:#0b1430}
+.slide .im img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.slide .tx{padding:clamp(22px,4vw,52px);display:flex;flex-direction:column;justify-content:center;gap:8px;border-top:8px solid var(--red)}
+.slide .kick{color:var(--sun);font:700 14px Montserrat,sans-serif}
+.slide h3{font-size:clamp(26px,3.4vw,42px);line-height:1.05;margin:0;text-wrap:balance}
+.slide p{color:#c9d5f0;margin:4px 0 12px}
+.slide .btn{align-self:flex-start;background:var(--red);border-color:var(--red)}
+.fdots{display:flex;gap:4px;justify-content:center;margin-top:12px}
+.fdots button{width:32px;height:32px;border:0;background:none;padding:0;cursor:pointer;display:grid;place-items:center}
+.fdots button::before{content:"";width:10px;height:10px;border-radius:99px;background:var(--line);transition:width .25s}
+.fdots button[aria-current=true]::before{width:26px;background:var(--red)}
+@media(max-width:700px){.slide{grid-template-columns:minmax(0,1fr)}.slide .im{min-height:0;aspect-ratio:1}.slide .tx{border-top-width:6px}}
 @media(max-width:820px){.board{grid-template-columns:minmax(0,1fr)}.board .txt{border-left:0;border-top:1px solid #e6eaf2}.encg,footer .wrap{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){nav a.l{display:none}form{grid-template-columns:minmax(0,1fr)}.cta .btn{flex:1 1 100%}}
 @media(prefers-reduced-motion:no-preference){.prod{transition:transform .2s}.prod:hover{transform:translateY(-4px)}}
@@ -97,6 +116,7 @@ footer .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);ga
 
 <nav><div class="wrap">
  <a class="brand" href="#inicio">GranPrix<b>3D</b></a>
+ <a class="l" href="#destacados">Destacados</a>
  <a class="l" href="#productos">Productos</a>
  <a class="l" href="#encargues">Encargues</a>
  <a class="l" href="#contacto">Contacto</a>
@@ -119,6 +139,13 @@ footer .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);ga
   <div class="arg" aria-hidden="true"></div>
  </div>
 </div></header>
+
+<section class="band feat" id="destacados" style="padding-top:0"><div class="wrap">
+ <div class="fhead"><div><h2>Destacados</h2><p class="lead" style="margin:0">Lo más pedido de la temporada.</p></div>
+ <div class="fnav"><button type="button" id="fprev" aria-label="Destacado anterior">‹</button><button type="button" id="fnext" aria-label="Destacado siguiente">›</button></div></div>
+ <div class="ftrack" id="ftrack" aria-roledescription="carrusel" aria-label="Productos destacados" tabindex="0"></div>
+ <div class="fdots" id="fdots" role="group" aria-label="Elegir destacado"></div>
+</div></section>
 
 <section class="band" id="productos" style="padding-top:0"><div class="wrap">
  <h2>En boxes</h2>
@@ -218,6 +245,30 @@ const draw=()=>{
 };
 document.getElementById('filt').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;cur=b.dataset.c;draw()});
 draw();
+
+const FEAT=['Grinch navideño','Centros de mesa para egresados','Adornos con nombre','Kit regalo navideño','Llaveros de egresados','Oso polar tejido','Collar de recibida'];
+{
+ const items=FEAT.map(n=>P.find(p=>p[1]===n)).filter(Boolean);
+ const st=Math.floor(Math.random()*items.length);const list=items.slice(st).concat(items.slice(0,st));
+ const tr=document.getElementById('ftrack'),dots=document.getElementById('fdots');
+ tr.innerHTML=list.map(([c,n,d,im],i)=>`<article class="slide" aria-label="${i+1} de ${list.length}"><div class="im"><img src="foto/${im}.webp" alt="${esc(n)} impreso en 3D por GranPrix3D" ${i?'loading="lazy"':''} width="900" height="900"></div><div class="tx"><span class="kick">${c}</span><h3>${n}</h3><p>${d}</p><a class="btn" href="${WA+encodeURIComponent('¡Hola GranPrix3D! Quiero consultar por: '+n+'.')}"><svg><use href="#wa"/></svg>Consultar</a></div></article>`).join('');
+ dots.innerHTML=list.map((p,i)=>`<button type="button" aria-label="Ver ${esc(p[1])}" data-i="${i}"></button>`).join('');
+ const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ let cur=0,paused=false;
+ const mark=()=>dots.querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-current',i===cur));
+ const go=i=>{cur=(i+list.length)%list.length;tr.scrollTo({left:cur*tr.clientWidth,behavior:rm?'auto':'smooth'});mark()};
+ let t;tr.addEventListener('scroll',()=>{clearTimeout(t);t=setTimeout(()=>{const i=Math.round(tr.scrollLeft/tr.clientWidth);if(i!==cur){cur=i;mark()}},80)});
+ document.getElementById('fprev').addEventListener('click',()=>go(cur-1));
+ document.getElementById('fnext').addEventListener('click',()=>go(cur+1));
+ dots.addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(b)go(+b.dataset.i)});
+ tr.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();go(cur+1)}if(e.key==='ArrowLeft'){e.preventDefault();go(cur-1)}});
+ const sec=document.getElementById('destacados');
+ ['mouseenter','focusin','touchstart'].forEach(ev=>sec.addEventListener(ev,()=>paused=true,{passive:true}));
+ ['mouseleave','focusout'].forEach(ev=>sec.addEventListener(ev,()=>paused=false));
+ if(!rm)setInterval(()=>{if(!paused&&!document.hidden)go(cur+1)},5000);
+ addEventListener('resize',()=>tr.scrollTo({left:cur*tr.clientWidth}));
+ mark();
+}
 document.getElementById('navwa').href=WA+encodeURIComponent('¡Hola GranPrix3D! Quiero hacer un pedido.');
 const ids=['q','t','c','co','d','n'],v=id=>document.getElementById(id).value.trim();
 const msg=()=>{const l=['¡Hola GranPrix3D! Quiero un encargue:'];
