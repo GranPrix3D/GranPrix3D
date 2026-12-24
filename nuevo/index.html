@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GranPrix3D · Regalos impresos en 3D</title>
+<meta name="description" content="GranPrix3D: regalos, souvenirs y decoración impresos en 3D en Buenos Aires. Llaveros con nombre, figuras, Navidad, egresados y encargues a medida.">
+<link rel="icon" href="../logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: escudería de barrio — rápida, cercana, orgullosa, que dan ganas de pedir
+   IDEA: la grilla de largada: cada producto es un auto en boxes, la bandera a cuadros marca el ritmo
+   PICTURE: mosaico de fotos reales inclinadas como fotos de podio, sobre azul de escudería
+   COLOUR and TYPE: azul marino del logo, rojo del 3D, celeste y sol dorado; Montserrat 800 + Inter
+   LAYOUT: banda de aviso, portada con fotos, categorías, destacados, catálogo con buscador, encargues, pasos, contacto */
+:root{color-scheme:light dark;--bg:light-dark(#f4f6fb,#0a1226);--card:light-dark(#fff,#131e3d);--ink:light-dark(#121e45,#eef2fb);--mute:light-dark(#4f5b7a,#a8b3cf);--line:light-dark(#dfe4ef,#24335d);--navy:#14245a;--navy2:#0b1433;--red:#e0262c;--sky:#6cc3e8;--sun:#f2b632}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.btn,.brand,.chip{font-family:Montserrat,Inter,sans-serif}
+h1{font-size:clamp(34px,5.4vw,58px);line-height:1.02;font-weight:900;margin:0 0 16px;text-wrap:balance;letter-spacing:-.01em}
+h2{font-size:clamp(28px,3.8vw,42px);line-height:1.06;font-weight:800;margin:0 0 8px;text-wrap:balance}
+h3{font-size:18px;line-height:1.25;margin:0 0 6px;font-weight:700}
+p{margin:0 0 14px;max-width:62ch}
+.wrap{max-width:1200px;margin:0 auto;padding:0 max(4vw,16px)}
+.band{padding:clamp(44px,6vw,88px) 0}
+.lead{font-size:18px;color:var(--mute)}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--sky);outline-offset:3px}
+.promo{background:var(--red);color:#fff;text-align:center;font:700 14px Montserrat,sans-serif;padding:9px 16px}
+.promo a{color:#fff}
+nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:20px;min-height:64px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:20px;color:var(--ink);text-decoration:none;margin-right:auto}
+.brand b{color:var(--red)}
+.brand img{width:44px;height:44px;border-radius:10px;object-fit:cover;background:#fff}
+nav a.l{color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;padding:10px 2px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:12px 24px;border-radius:12px;font-weight:800;font-size:16px;text-decoration:none;border:2px solid transparent;cursor:pointer;background:var(--red);color:#fff;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn.wa{background:#1fa855}
+.btn.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.55)}
+.btn.sm{min-height:42px;padding:8px 16px;font-size:14px}
+.btn svg{width:20px;height:20px;flex:none}
+/* hero */
+.hero{background:radial-gradient(1200px 500px at 80% 0,#203a86 0,transparent 60%),var(--navy2);color:#fff;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:22px;background:conic-gradient(#fff 25%,var(--navy2) 0 50%,#fff 0 75%,var(--navy2) 0) 0 0/22px 22px;opacity:.9}
+.hgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,56px);align-items:center;padding:clamp(40px,6vw,84px) 0 clamp(64px,8vw,104px)}
+.hero p.lead{color:#c9d5f0;font-size:19px}
+.hero .kick{display:inline-block;font:800 13px Montserrat,sans-serif;color:var(--navy2);background:var(--sun);border-radius:99px;padding:5px 12px;margin-bottom:16px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin:24px 0 22px}
+.trust{display:flex;flex-wrap:wrap;gap:8px 18px;padding:0;margin:0;list-style:none;color:#c9d5f0;font-size:15px}
+.trust li::before{content:"✓";color:var(--sun);font-weight:800;margin-right:6px}
+.mosaic{display:grid;grid-template-columns:1fr 1fr;gap:14px;transform:rotate(-2deg)}
+.mosaic figure{margin:0;background:#fff;padding:8px 8px 10px;border-radius:14px;box-shadow:0 24px 40px -20px rgba(0,0,0,.6);position:relative}
+.mosaic figure:nth-child(2){transform:translateY(26px) rotate(3deg)}
+.mosaic figure:nth-child(3){transform:rotate(2deg)}
+.mosaic figure:nth-child(4){transform:translateY(26px) rotate(-3deg)}
+.mosaic img{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:9px}
+.mosaic figcaption{font:700 13px Montserrat,sans-serif;color:var(--navy);padding:8px 4px 0;text-align:center}
+/* categories */
+.cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px;margin-top:26px}
+.cat{all:unset;cursor:pointer;display:block;background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;transition:transform .15s,box-shadow .15s}
+.cat:hover{transform:translateY(-4px);box-shadow:0 18px 30px -22px rgba(10,20,60,.6)}
+.cat:focus-visible{outline:3px solid var(--sky);outline-offset:3px}
+.cat img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+.cat span{display:block;padding:10px 12px 12px;font:800 15px Montserrat,sans-serif}
+.cat small{display:block;font:500 13px Inter,sans-serif;color:var(--mute)}
+/* featured */
+.fhead{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.fnav{display:flex;gap:8px}
+.fnav button{width:48px;height:48px;border-radius:50%;border:2px solid var(--line);background:var(--card);color:var(--ink);font:800 22px/1 Montserrat,sans-serif;cursor:pointer}
+.ftrack{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:22px;border-radius:22px;scrollbar-width:none;box-shadow:0 30px 60px -38px rgba(10,20,60,.6)}
+.ftrack::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;scroll-snap-align:start;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);background:var(--navy);color:#fff;min-height:380px}
+.slide .im{position:relative;min-height:300px;background:#0b1430}
+.slide .im img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.slide .tx{padding:clamp(22px,4vw,52px);display:flex;flex-direction:column;justify-content:center;gap:8px;border-top:8px solid var(--red)}
+.slide .kick{color:var(--sun);font:800 14px Montserrat,sans-serif}
+.slide h3{font-size:clamp(26px,3.4vw,42px);line-height:1.05;margin:0}
+.slide p{color:#c9d5f0;margin:4px 0 12px}
+.slide .btn{align-self:flex-start}
+.fdots{display:flex;gap:4px;justify-content:center;margin-top:12px}
+.fdots button{width:30px;height:30px;border:0;background:none;padding:0;cursor:pointer;display:grid;place-items:center}
+.fdots button::before{content:"";width:10px;height:10px;border-radius:99px;background:var(--line);transition:width .25s}
+.fdots button[aria-current=true]::before{width:26px;background:var(--red)}
+/* catalog */
+.tools{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:22px}
+.search{flex:1 1 280px;position:relative}
+.search input{width:100%;font:16px Inter,sans-serif;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:12px;padding:13px 14px 13px 44px;min-height:50px}
+.search svg{position:absolute;left:14px;top:50%;width:20px;height:20px;transform:translateY(-50%);color:var(--mute)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 8px;margin-top:12px;scrollbar-width:thin}
+.chip{flex:none;font-weight:700;font-size:14px;min-height:42px;padding:8px 16px;border-radius:99px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;white-space:nowrap}
+.chip[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+.count{color:var(--mute);font-size:14px;margin:6px 0 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:18px;margin-top:16px}
+.prod{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform .15s,box-shadow .15s}
+.prod:hover{transform:translateY(-4px);box-shadow:0 20px 34px -24px rgba(10,20,60,.6)}
+.prod .pic{all:unset;cursor:zoom-in;display:block;position:relative;aspect-ratio:1;overflow:hidden;background:#e9edf5}
+.prod .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .35s}
+.prod:hover .pic img{transform:scale(1.05)}
+.prod .tag{position:absolute;top:10px;left:10px;font:700 12px Montserrat,sans-serif;background:rgba(11,20,51,.82);color:#fff;border-radius:99px;padding:4px 10px}
+.prod .b{padding:14px 16px 16px;display:flex;flex-direction:column;flex:1}
+.prod p{color:var(--mute);font-size:14px;flex:1;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.prod .row{display:flex;gap:8px;align-items:center;margin-top:6px}
+.more{all:unset;cursor:pointer;font:600 14px Inter,sans-serif;color:var(--ink);text-decoration:underline;padding:8px 4px}
+.empty{padding:40px;text-align:center;color:var(--mute);background:var(--card);border-radius:18px;border:1px dashed var(--line);grid-column:1/-1}
+/* modal */
+dialog{border:0;border-radius:22px;padding:0;max-width:min(900px,94vw);width:100%;background:var(--card);color:var(--ink);box-shadow:0 40px 80px -20px rgba(0,0,0,.6)}
+dialog::backdrop{background:rgba(6,12,30,.7);backdrop-filter:blur(4px)}
+.md{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.md img{width:100%;height:100%;aspect-ratio:1;object-fit:cover;display:block}
+.md .tx{padding:clamp(20px,3vw,36px);display:flex;flex-direction:column;gap:6px}
+.md .kick{color:var(--red);font:800 13px Montserrat,sans-serif}
+.md h3{font-size:clamp(24px,3vw,32px);line-height:1.1}
+.md p{color:var(--mute)}
+.close{position:absolute;top:10px;right:10px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(11,20,51,.75);color:#fff;font:700 22px/1 Inter,sans-serif;cursor:pointer}
+/* custom orders */
+.enc{background:var(--navy);color:#fff}
+.enc .lead{color:#c9d5f0}
+.encg{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.ideas{display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:18px 0 0;list-style:none}
+.ideas li{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:99px;padding:6px 12px;font-size:14px}
+form{background:#fff;color:#14224d;border-radius:20px;padding:clamp(18px,3vw,30px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 16px}
+label{font-weight:600;font-size:15px;display:block}
+input,textarea{width:100%;margin-top:6px;font:16px Inter,sans-serif;color:#14224d;background:#f4f6fb;border:1px solid #d5dcea;border-radius:10px;padding:12px;min-height:48px}
+textarea{min-height:110px;resize:vertical}
+.full{grid-column:1/-1}
+.prev{grid-column:1/-1;font-size:14px;background:#eef3fb;border-radius:10px;padding:12px 14px;white-space:pre-wrap;color:#33406a}
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:28px}
+.step{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
+.step span{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:var(--red);color:#fff;font:900 20px Montserrat,sans-serif;margin-bottom:12px}
+.step:nth-child(2) span{background:var(--sky);color:var(--navy2)}.step:nth-child(3) span{background:var(--sun);color:var(--navy2)}
+.step p{color:var(--mute);margin:0}
+/* insta band */
+.ig{background:linear-gradient(120deg,var(--red),#b5145f 55%,#6a2bc2);color:#fff;border-radius:24px;padding:clamp(24px,4vw,44px);display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:space-between}
+.ig h2{margin:0}.ig p{margin:6px 0 0;color:#ffe3ea}
+.ig .btn{background:#fff;color:#b5145f}
+footer{background:var(--navy2);color:#dfe6f6;padding:44px 0 90px}
+footer .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px;align-items:start}
+.links{display:grid;gap:8px}
+.links a{display:flex;align-items:center;gap:12px;color:#fff;text-decoration:none;font-weight:600;font-size:17px;min-height:44px}
+.links svg{width:26px;height:26px;flex:none}
+.small{font-size:14px;color:#9fb0d6;margin-top:18px}
+.fab{position:fixed;right:18px;bottom:18px;z-index:30;width:62px;height:62px;border-radius:50%;background:#1fa855;color:#fff;display:grid;place-items:center;box-shadow:0 14px 28px -10px rgba(0,0,0,.5)}
+.fab svg{width:32px;height:32px}
+@media(max-width:860px){.hgrid,.encg,footer .wrap{grid-template-columns:minmax(0,1fr)}.mosaic{max-width:520px;margin:0 auto 20px}.steps{grid-template-columns:minmax(0,1fr)}.md{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.slide{grid-template-columns:minmax(0,1fr)}.slide .im{min-height:0;aspect-ratio:1}nav a.l{display:none}}
+@media(max-width:520px){form{grid-template-columns:minmax(0,1fr)}.cta .btn{flex:1 1 100%}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.prod .b{padding:10px 12px 12px}.prod p{display:none}h3{font-size:15px}.prod .row .btn{padding:8px 12px}.more{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.7-1.2 2.2 2.2 0 0 0 .2-1.2c-.1-.1-.2-.2-.5-.3Z"/></symbol>
+ <symbol id="ig" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor"/></symbol>
+ <symbol id="fb" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3" fill="currentColor"/><path fill="#0b1433" d="M13.4 21v-6.8h2.3l.4-2.7h-2.7V9.8c0-.8.2-1.3 1.3-1.3h1.4V6.1a19 19 0 0 0-2-.1c-2 0-3.4 1.2-3.4 3.5v2H8.4v2.7h2.3V21Z"/></symbol>
+ <symbol id="se" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="m20 20-4-4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+</svg>
+
+<div class="promo" id="promo">Pedidos para Navidad y Reyes: <a href="#encargues">escribinos con tiempo</a></div>
+
+<nav><div class="wrap">
+ <a class="brand" href="#inicio"><img src="../logo.jpg" alt="">GranPrix<b>3D</b></a>
+ <a class="l" href="#categorias">Categorías</a>
+ <a class="l" href="#catalogo">Catálogo</a>
+ <a class="l" href="#encargues">Encargues</a>
+ <a class="btn wa sm" id="navwa" href="https://wa.me/5491156010216"><svg><use href="#wa"/></svg>Pedir</a>
+</div></nav>
+
+<header class="hero" id="inicio"><div class="wrap hgrid">
+ <div>
+  <span class="kick">Impresión 3D en Buenos Aires</span>
+  <h1>Regalos que no vas a encontrar en ningún otro lado</h1>
+  <p class="lead">Llaveros con nombre, figuras, decoración y souvenirs para tus eventos. Los diseñamos, los imprimimos en 3D a todo color y te los entregamos listos para regalar.</p>
+  <div class="cta">
+   <a class="btn" href="#catalogo">Ver el catálogo</a>
+   <a class="btn wa" id="herowa" href="https://wa.me/5491156010216"><svg><use href="#wa"/></svg>Consultar por WhatsApp</a>
+  </div>
+  <ul class="trust"><li>Personalizados con nombre</li><li>Precio especial por cantidad</li><li>Envueltos para regalo</li></ul>
+ </div>
+ <div class="mosaic" id="mosaic"></div>
+</div></header>
+
+<section class="band" id="categorias"><div class="wrap">
+ <h2>¿Qué estás buscando?</h2>
+ <p class="lead">Elegí una categoría y te mostramos todo lo que tenemos.</p>
+ <div class="cats" id="cats"></div>
+</div></section>
+
+<section class="band" id="destacados" style="padding-top:0"><div class="wrap">
+ <div class="fhead"><div><h2>Lo más pedido</h2><p class="lead" style="margin:0">Los favoritos de la temporada.</p></div>
+ <div class="fnav"><button type="button" id="fprev" aria-label="Anterior">‹</button><button type="button" id="fnext" aria-label="Siguiente">›</button></div></div>
+ <div class="ftrack" id="ftrack" aria-roledescription="carrusel" aria-label="Productos destacados" tabindex="0"></div>
+ <div class="fdots" id="fdots" role="group" aria-label="Elegir destacado"></div>
+</div></section>
+
+<section class="band" id="catalogo" style="padding-top:0"><div class="wrap">
+ <h2>Catálogo completo</h2>
+ <p class="lead">Tocá la foto para verla grande. Para precio, colores y tiempos, escribinos por WhatsApp.</p>
+ <div class="tools"><label class="search"><svg><use href="#se"/></svg><span class="sr" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Buscar</span><input id="q" type="search" placeholder="Buscá: llavero, Grinch, nombre, egresados…" autocomplete="off"></label></div>
+ <div class="chips" id="chips" role="group" aria-label="Filtrar por categoría"></div>
+ <p class="count" id="count" aria-live="polite"></p>
+ <div class="grid" id="grid"></div>
+</div></section>
+
+<section class="band enc" id="encargues"><div class="wrap encg">
+ <div>
+  <h2>¿Tenés una idea? La hacemos realidad</h2>
+  <p class="lead">Contanos qué querés y te pasamos un presupuesto sin compromiso. Si tenés una foto o un dibujo de referencia, mandalo después por el chat.</p>
+  <ul class="ideas"><li>Souvenirs de cumple</li><li>Egresados</li><li>Comuniones y bautismos</li><li>Regalos con nombre</li><li>Adornos para torta</li><li>Repuestos y piezas</li></ul>
+ </div>
+ <form id="f">
+  <label class="full">¿Qué querés que hagamos?<textarea id="eq" placeholder="Ej.: 30 llaveros con los nombres del curso, en azul y dorado"></textarea></label>
+  <label>Cantidad<input id="ec" type="number" min="1" inputmode="numeric" value="1"></label>
+  <label>Colores<input id="eco" placeholder="Ej.: azul y blanco"></label>
+  <label>¿Para cuándo?<input id="ed" placeholder="Ej.: antes del 20/12"></label>
+  <label>Tu nombre<input id="en" autocomplete="name"></label>
+  <div class="prev" id="eprev" aria-live="polite"></div>
+  <a class="btn wa full" id="esend" href="https://wa.me/5491156010216"><svg><use href="#wa"/></svg>Enviar por WhatsApp</a>
+ </form>
+</div></section>
+
+<section class="band"><div class="wrap">
+ <h2>Pedir es muy fácil</h2>
+ <div class="steps">
+  <div class="step"><span>1</span><h3>Nos escribís</h3><p>Por WhatsApp, Instagram o Facebook. Contanos qué querés, en qué colores y cuántas unidades.</p></div>
+  <div class="step"><span>2</span><h3>Te pasamos el presupuesto</h3><p>Precio y tiempo de entrega. Si es un diseño nuevo, te mostramos cómo va a quedar antes de imprimir.</p></div>
+  <div class="step"><span>3</span><h3>Lo imprimimos y te lo entregamos</h3><p>Impreso, terminado y listo para regalar. Coordinamos la entrega por chat.</p></div>
+ </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+ <div class="ig"><div><h2>Seguí las novedades</h2><p>Todas las semanas subimos productos nuevos a Instagram.</p></div>
+ <a class="btn" href="https://instagram.com/granprix3d"><svg><use href="#ig"/></svg>@GranPrix3D</a></div>
+</div></section>
+
+<footer id="contacto"><div class="wrap">
+ <div>
+  <a class="brand" href="#inicio" style="color:#fff"><img src="../logo.jpg" alt="">GranPrix<b>3D</b></a>
+  <p style="color:#c9d5f0;margin-top:12px">Regalos, souvenirs y decoración impresos en 3D. Hechos con dedicación en Buenos Aires.</p>
+ </div>
+ <div class="links">
+  <a href="https://wa.me/5491156010216"><svg style="color:#4ad46a"><use href="#wa"/></svg>11 5601 0216</a>
+  <a href="https://instagram.com/granprix3d"><svg><use href="#ig"/></svg>@GranPrix3D</a>
+  <a href="https://facebook.com/GranPrix3D"><svg><use href="#fb"/></svg>/GranPrix3D</a>
+ </div>
+ <p class="small" style="grid-column:1/-1">GranPrix3D · Impresión 3D · Buenos Aires, Argentina</p>
+</div></footer>
+
+<a class="fab" id="fab" href="https://wa.me/5491156010216" aria-label="Escribinos por WhatsApp"><svg><use href="#wa"/></svg></a>
+
+<dialog id="dlg"><div style="position:relative"><button class="close" id="dclose" aria-label="Cerrar">×</button><div class="md" id="dbody"></div></div></dialog>
+
+<script>
+{
+const B='../';
+const WA='https://wa.me/5491156010216?text=';
+const wa=n=>WA+encodeURIComponent('¡Hola GranPrix3D! Quiero consultar por: '+n+'.');
+const CAT=['Llaveros','Navidad','Eventos','Decoración y hogar','Soportes de celular','Figuras','A pedido'];
+const P=[
+ ['Llaveros','Llaveros con nombre','Con el nombre que quieras, en dos colores y letra cursiva.','llavero-nombre2'],
+ ['Llaveros','Llaveros con nombre y dibujito','Nombre más un personaje o dibujito, todo en una pieza.','llavero-nombre'],
+ ['Llaveros','Llaveros de egresados','Cada llavero con el nombre de cada egresado o egresada, el birrete y el año de la promo. Los hacemos en los colores de tu curso, con precio especial por cantidad.','egresados'],
+ ['Llaveros','Llaveros de fútbol','El escudo de tu club, para vos o para toda la peña.','futbol'],
+ ['Llaveros','Llaveros de bandas','El logo de tu banda favorita.','airbag'],
+ ['Llaveros','Llaveros de cumpleaños','Souvenirs para tu cumple con el nombre, la edad y el diseño que quieras.','llavero-cumple'],
+ ['Llaveros','Llavero Santa Biblia','Mini biblia negra con letras doradas y señalador rojo. Ideal como souvenir de comunión, bautismo o confirmación, con precio por cantidad.','biblia'],
+ ['Llaveros','Llavero abrelatas margarita','Llavero que también sirve para abrir latas. Margarita blanca con el centro amarillo, lisa o con carita.','margaritas'],
+ ['Llaveros','Llavero abrelatas esmalte','Llavero que también sirve para abrir latas, con forma de esmalte y corazón. En el color que quieras.','esmalte'],
+ ['Navidad','Oso polar tejido','Osito con gorro navideño y textura de tejido. Para el arbolito o la mesa.','osos'],
+ ['Navidad','Osos polares durmiendo','Ositos acostados con gorro de Papá Noel.','osos-durmiendo'],
+ ['Navidad','Papá Noel clásico','Figura de 20 cm de Papá Noel con barba en relieve, traje rojo, cinturón con hebilla dorada y botas negras. Impresa a todo color, sin pintar. Te la entregamos envuelta en celofán con moño, lista para regalar.','papa-noel-clasico'],
+ ['Navidad','Papá Noel tejido','Papá Noel con textura de tejido, en rojo y blanco.','papa-noel'],
+ ['Navidad','Papá Noel recostado','Papá Noel acostado y apoyado en las manos, para decorar la mesa.','noel-acostado'],
+ ['Navidad','Grinch navideño','Figura del Grinch vestido de Papá Noel, en dos tamaños: 20 cm y 30 cm. Impresa a todo color sin pintar: gorro, traje, cinturón con hebilla y botitas de duende. Se hace por encargue: pedilo con tiempo para Navidad.','grinch'],
+ ['Navidad','Hello Kitty navideña','Figura de 15 cm de Hello Kitty vestida de Mamá Noel, con gorro, traje rojo y cinturón con hebilla dorada. Impresa a todo color, sin pintar. Ideal para decorar o regalar.','kitty-navidad'],
+ ['Navidad','Grinch con bolsa de regalos','Figura de 30 cm del Grinch vestido de Papá Noel, con su bolsa de regalos y esa sonrisa de travieso. Impreso a todo color, sin pintar. Por encargue.','grinch-bolsa'],
+ ['Navidad','Grinch sentado con taza','Figura de 30 cm del Grinch sentado con las piernas cruzadas, la mano en la cara y su taza en la otra mano. Ideal para el borde de un estante o la repisa. Impreso a todo color, sin pintar. Por encargue.','grinch-taza'],
+ ['Navidad','Bolitas del Grinch','Adornos para el árbol con la cara del Grinch y su gorro de Papá Noel, con cordón dorado para colgar. Impresos a todo color, sin pintar.','grinch-bolita'],
+ ['Navidad','Arbolitos de Navidad','Arbolitos verdes con estrella dorada, en distintos tamaños.','arbolitos'],
+ ['Navidad','Adornos con nombre','Bolitas para el árbol con montañas, pinitos y el nombre de cada uno de la familia. En dorado, plateado, blanco, rojo, verde o azul, con cordón para colgar.','adornos-nombre'],
+ ['Navidad','Kit regalo navideño','Oso polar y arbolito envueltos en celofán con moño, listos para regalar.','kit-navidad'],
+ ['Eventos','Centros de mesa para egresados','Floreros blancos y dorados con diseño retorcido para las mesas de la fiesta. Traen una tapa dorada con agujeros para sostener toppers o flores, y después de la fiesta quedan como florero para la casa. Los hacemos en los colores de tu promo, con precio especial por cantidad.','centros-mesa'],
+ ['Decoración y hogar','Maceta dinosaurio','Maceta con forma de dino, ideal para suculentas y cactus.','maceta-dino'],
+ ['Decoración y hogar','Bandejas','Bandejitas ovaladas para llaves, anillos o lo que quieras tener a mano. Te llegan embaladas.','bandejas'],
+ ['Decoración y hogar','Organizador de joyas','Soporte con barras para colgar collares, aros y pulseras.','joyas'],
+ ['Decoración y hogar','Soporte para anteojos chanchito','El chanchito te sostiene los anteojos en la mesa de luz.','chanchito'],
+ ['Decoración y hogar','Portarretratos','Marco calado con pie para apoyar. Para tu foto favorita.','portarretratos'],
+ ['Decoración y hogar','Cuadro flor','Cuadro decorativo con una flor en relieve.','cuadro-flor'],
+ ['Soportes de celular','Soporte para celular','Soporte firme para el escritorio o la mesa de luz, en el color que elijas.','soporte-celu'],
+ ['Figuras','Figuras estilo Funko','Figuras personalizadas: tu personaje, tu ídolo o vos mismo.','funko'],
+ ['Figuras','Hello Kitty clásica','Figura de 15 cm de Hello Kitty con su moño y vestido rosa, con textura en la cabeza y el cuerpo. Impresa a todo color, sin pintar.','kitty-clasica'],
+ ['Decoración y hogar','Hello Kitty con frutilla','Hello Kitty abrazando una frutilla, plana e impresa a todo color, sin pintar. Ideal como adorno para torta de cumpleaños, o como cuadrito para decorar el cuarto.','kitty-frutilla'],
+ ['Figuras','Muñecos articulados','Muñecos de 15 cm totalmente articulados: mueven brazos, piernas, manos y cabeza, y se pueden poner en mil poses. En azul, rojo, negro, verde o amarillo. Ideales para jugar, coleccionar o decorar.','articulados'],
+ ['Figuras','Pandas','Pandas chiquitos para decorar o regalar.','pandas'],
+ ['Figuras','Pulpitos','Pulpitos de colores, ideales para regalar.','pulpos'],
+ ['A pedido','Collar de recibida','Banda con letras, corazones y bolitas, con el título que quieras.','collar'],
+ ['A pedido','Carteles con nombre','Cartel con el nombre que quieras, en letra cursiva y con borde. Para la puerta del cuarto, el escritorio o un regalo. En el color que elijas, con o sin agujeros para colgar.','carteles'],
+ ['A pedido','Nombres y letras','Nombres en 3D para apoyar: tu familia, tu equipo o una fecha.','nombres']
+];
+const FEAT=['Grinch navideño','Centros de mesa para egresados','Adornos con nombre','Kit regalo navideño','Llaveros de egresados','Oso polar tejido','Collar de recibida'];
+const HERO=['grinch','papa-noel-clasico','egresados','articulados'];
+const CATIMG={'Llaveros':'egresados','Navidad':'grinch','Eventos':'centros-mesa','Decoración y hogar':'maceta-dino','Soportes de celular':'soporte-celu','Figuras':'articulados','A pedido':'collar'};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const img=(im,n,lazy)=>`<img src="${B}foto/${im}.webp" alt="${esc(n)}, impreso en 3D por GranPrix3D" ${lazy?'loading="lazy"':''} width="900" height="900">`;
+const $=id=>document.getElementById(id);
+for(const id of ['navwa','herowa','fab'])$(id).href=WA+encodeURIComponent('¡Hola GranPrix3D! Quiero hacer un pedido.');
+
+/* hero mosaic */
+$('mosaic').innerHTML=HERO.map(im=>{const p=P.find(x=>x[3]===im);return p?`<figure>${img(im,p[1])}<figcaption>${esc(p[1])}</figcaption></figure>`:''}).join('');
+
+/* categories */
+$('cats').innerHTML=CAT.map(c=>{const n=P.filter(p=>p[0]===c).length;return `<button class="cat" type="button" data-c="${esc(c)}">${img(CATIMG[c]||P.find(p=>p[0]===c)[3],c,1)}<span>${esc(c)}<small>${n} ${n===1?'producto':'productos'}</small></span></button>`}).join('');
+$('cats').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;cur=b.dataset.c;$('q').value='';draw();$('catalogo').scrollIntoView()});
+
+/* catalog */
+let cur='Todo';
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+function draw(){
+ $('chips').innerHTML=['Todo',...CAT].map(c=>`<button class="chip" type="button" data-c="${esc(c)}" aria-pressed="${c===cur}">${esc(c)}</button>`).join('');
+ const q=norm($('q').value.trim());
+ const list=P.filter(p=>(cur==='Todo'||p[0]===cur)&&(!q||norm(p.join(' ')).includes(q)));
+ $('count').textContent=list.length+(list.length===1?' producto':' productos')+(cur!=='Todo'?' en '+cur:'')+(q?' para "'+$('q').value.trim()+'"':'');
+ $('grid').innerHTML=list.length?list.map(p=>{const i=P.indexOf(p);return `<article class="prod"><button class="pic" type="button" data-i="${i}" aria-label="Ver ${esc(p[1])} en grande"><span class="tag">${esc(p[0])}</span>${img(p[3],p[1],1)}</button><div class="b"><h3>${esc(p[1])}</h3><p>${esc(p[2])}</p><div class="row"><a class="btn wa sm" href="${wa(p[1])}"><svg><use href="#wa"/></svg>Consultar</a><button class="more" type="button" data-i="${i}">Ver más</button></div></div></article>`}).join(''):`<div class="empty">No encontramos nada con esa búsqueda. ¿Lo querés a medida? <a href="#encargues">Pedilo acá</a>.</div>`;
+}
+$('chips').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;cur=b.dataset.c;draw()});
+$('q').addEventListener('input',draw);
+draw();
+
+/* modal */
+const dlg=$('dlg');
+$('grid').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(!b)return;const [c,n,d,im]=P[+b.dataset.i];
+ $('dbody').innerHTML=`${img(im,n)}<div class="tx"><span class="kick">${esc(c)}</span><h3>${esc(n)}</h3><p>${esc(d)}</p><a class="btn wa" href="${wa(n)}"><svg><use href="#wa"/></svg>Consultar por WhatsApp</a></div>`;
+ if(dlg.showModal)dlg.showModal();else dlg.setAttribute('open','')});
+$('dclose').addEventListener('click',()=>dlg.close());
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+
+/* featured carousel */
+{
+ const items=FEAT.map(n=>P.find(p=>p[1]===n)).filter(Boolean);
+ const st=Math.floor(Math.random()*items.length);const list=items.slice(st).concat(items.slice(0,st));
+ const tr=$('ftrack'),dots=$('fdots');
+ tr.innerHTML=list.map(([c,n,d,im],i)=>`<article class="slide" aria-label="${i+1} de ${list.length}"><div class="im">${img(im,n,i)}</div><div class="tx"><span class="kick">${esc(c)}</span><h3>${esc(n)}</h3><p>${esc(d)}</p><a class="btn wa" href="${wa(n)}"><svg><use href="#wa"/></svg>Consultar</a></div></article>`).join('');
+ dots.innerHTML=list.map((p,i)=>`<button type="button" aria-label="Ver ${esc(p[1])}" data-i="${i}"></button>`).join('');
+ const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;let k=0,paused=false;
+ const mark=()=>dots.querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-current',i===k));
+ const go=i=>{k=(i+list.length)%list.length;tr.scrollTo({left:k*tr.clientWidth,behavior:rm?'auto':'smooth'});mark()};
+ let t;tr.addEventListener('scroll',()=>{clearTimeout(t);t=setTimeout(()=>{const i=Math.round(tr.scrollLeft/tr.clientWidth);if(i!==k){k=i;mark()}},80)});
+ $('fprev').addEventListener('click',()=>go(k-1));$('fnext').addEventListener('click',()=>go(k+1));
+ dots.addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(b)go(+b.dataset.i)});
+ tr.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();go(k+1)}if(e.key==='ArrowLeft'){e.preventDefault();go(k-1)}});
+ const sec=$('destacados');
+ ['mouseenter','focusin','touchstart'].forEach(ev=>sec.addEventListener(ev,()=>paused=true,{passive:true}));
+ ['mouseleave','focusout'].forEach(ev=>sec.addEventListener(ev,()=>paused=false));
+ if(!rm)setInterval(()=>{if(!paused&&!document.hidden)go(k+1)},5000);
+ addEventListener('resize',()=>tr.scrollTo({left:k*tr.clientWidth}));mark();
+}
+
+/* custom order form */
+const v=id=>$(id).value.trim();
+const upd=()=>{const l=['¡Hola GranPrix3D! Quiero un encargue:'];
+ if(v('eq'))l.push('• Qué: '+v('eq'));if(v('ec'))l.push('• Cantidad: '+v('ec'));if(v('eco'))l.push('• Colores: '+v('eco'));if(v('ed'))l.push('• Para: '+v('ed'));if(v('en'))l.push('Soy '+v('en')+'.');
+ const m=l.join('\n');$('eprev').textContent=m;$('esend').href=WA+encodeURIComponent(m)};
+['eq','ec','eco','ed','en'].forEach(id=>$(id).addEventListener('input',upd));
+$('f').addEventListener('submit',e=>e.preventDefault());upd();
+}
+</script>
+</body>
+</html>
